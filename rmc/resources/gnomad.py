@@ -1,4 +1,5 @@
 """Script containing resources for the current gnomAD version."""
+
 from gnomad.resources.resource_utils import TableResource, VersionedTableResource
 
 # TODO: replace with `constraint()` from gnomad_methods
