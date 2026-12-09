@@ -7,6 +7,7 @@ This script has two possible steps:
 
 Both steps should be run in Dataproc.
 """
+
 import argparse
 import logging
 

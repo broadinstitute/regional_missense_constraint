@@ -3086,7 +3086,10 @@ def validate_rmc_release_downloads(freeze: int) -> None:
         rmc_ht_transcripts.difference(rmc_tsv_transcripts)
     )
     if len(rmc_transcripts_diff) != 0:
-        logger.warning("%i transcripts are different between the RMC HT and TSV!")
+        logger.warning(
+            "%i transcripts are different between the RMC HT and TSV!",
+            len(rmc_transcripts_diff),
+        )
         logger.warning("Transcripts with differences: %s", rmc_transcripts_diff)
 
     no_rmc_transcripts = import_tsv_and_agg_transcripts(

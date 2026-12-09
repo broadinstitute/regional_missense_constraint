@@ -1,4 +1,5 @@
 """Utilities for loading resource data."""
+
 import gzip
 import io
 import logging

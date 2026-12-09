@@ -1,4 +1,5 @@
 """Script containing reference resources."""
+
 from gnomad.resources.resource_utils import (
     DataException,
     TableResource,
