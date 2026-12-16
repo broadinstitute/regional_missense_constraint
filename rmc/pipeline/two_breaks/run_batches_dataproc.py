@@ -6,6 +6,7 @@ This script searches transcripts/transcript sections of any size. The
 groups only so that they can be run separately and land in separate output files; every
 section is searched block by block regardless of which group it is in.
 """
+
 import argparse
 import logging
 

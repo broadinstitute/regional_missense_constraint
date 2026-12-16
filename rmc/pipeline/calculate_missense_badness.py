@@ -3,15 +3,14 @@ This script calculates missense badness.
 
 Missense badness is a score that reflects the deleteriousness of each specific amino acid substitution.
 """
+
 import argparse
 import logging
 
 import hail as hl
-from gnomad.utils.slack import slack_notifications
 
 from rmc.resources.basics import LOGGING_PATH, TEMP_PATH_WITH_FAST_DEL
 from rmc.resources.rmc import CURRENT_FREEZE
-from rmc.slack_creds import slack_token
 from rmc.utils.missense_badness import calculate_misbad, prepare_amino_acid_ht
 
 logging.basicConfig(
@@ -108,6 +107,11 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     if args.slack_channel:
+        # NOTE: Slack client and token are loaded only when Slack is requested
+        from gnomad.utils.slack import slack_notifications
+
+        from rmc.slack_creds import slack_token
+
         with slack_notifications(slack_token, args.slack_channel):
             main(args)
     else:

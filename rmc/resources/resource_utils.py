@@ -1,4 +1,5 @@
 """Script containing resource utility constants."""
+
 CURRENT_BUILD = "GRCh38"
 BUILDS = ["GRCh37", "GRCh38"]
 

@@ -4,6 +4,9 @@ on:
     branches:
       - main
   pull_request:
+# The job only reads the repository; nothing in it pushes or calls the GitHub API
+permissions:
+  contents: read
 jobs:
   pylint:
     name: Pylint
@@ -11,6 +14,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v3
+        with:
+          # Later steps run third-party code (git dependencies, pre-commit hooks)
+          persist-credentials: false
       - name: Setup Python
         uses: actions/setup-python@v4
         with:

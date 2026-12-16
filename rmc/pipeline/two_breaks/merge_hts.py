@@ -3,6 +3,7 @@ This script merges all intermediate simultaneous breaks result Tables into a sin
 
 This step should be run in Dataproc.
 """
+
 import argparse
 import logging
 

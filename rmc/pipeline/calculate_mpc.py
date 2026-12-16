@@ -4,16 +4,15 @@ This script calculates the MPC score.
 MPC (missense badness, PolyPhen-2, and regional missense constraint) is a composite score
 that predicts the deleteriousness of any given missense variant.
 """
+
 import argparse
 import logging
 
 import hail as hl
-from gnomad.utils.slack import slack_notifications
 
 from rmc.resources.basics import LOGGING_PATH, MPC_PREFIX, TEMP_PATH_WITH_FAST_DEL
 from rmc.resources.resource_utils import CURRENT_GNOMAD_VERSION
 from rmc.resources.rmc import CURRENT_FREEZE, context_with_oe, mpc_release
-from rmc.slack_creds import slack_token
 from rmc.utils.mpc import (
     annotate_mpc,
     liftover_mpc,
@@ -261,6 +260,11 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     if args.slack_channel:
+        # NOTE: Slack client and token are loaded only when Slack is requested
+        from gnomad.utils.slack import slack_notifications
+
+        from rmc.slack_creds import slack_token
+
         with slack_notifications(slack_token, args.slack_channel):
             main(args)
     else:
