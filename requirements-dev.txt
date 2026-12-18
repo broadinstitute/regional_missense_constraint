@@ -8,7 +8,7 @@ astroid==4.4.0
     # via pylint
 autopep8==2.0.2
     # via -r requirements-dev.in
-black==24.3.0
+black==26.12.0
     # via -r requirements-dev.in
 cfgv==3.3.1
     # via pre-commit
@@ -45,7 +45,7 @@ packaging==26.4
     #   black
     #   pytest
     #   virtualenv
-pathspec==0.11.1
+pathspec==1.1.1
     # via black
 platformdirs==4.14.10
     # via
@@ -68,6 +68,8 @@ pytest==9.0.3
     # via -r requirements-dev.in
 python-discovery==1.9.11
     # via virtualenv
+pytokens==0.4.1
+    # via black
 pyyaml==6.0
     # via pre-commit
 snowballstemmer==2.2.0

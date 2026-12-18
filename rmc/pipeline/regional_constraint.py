@@ -305,8 +305,9 @@ def main(args):
                             simul_break_ht.section.split("_")[2],
                         ),
                         hl.if_else(
-                            simul_break_ht.locus.position
-                            > simul_break_ht.breakpoints[0],
+                            simul_break_ht.locus.position > simul_break_ht.breakpoints[
+                                0
+                            ],
                             hl.format(
                                 "%s_%s_%s",
                                 simul_break_ht.section.split("_")[0],

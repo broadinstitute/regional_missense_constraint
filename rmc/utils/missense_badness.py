@@ -344,12 +344,10 @@ def calculate_misbad(
                 " transcripts doesn't exist!"
             )
     else:
-        if not all(
-            [
-                file_exists(amino_acids_oe_path(fold=i, freeze=freeze))
-                for i in range(1, FOLD_K + 1)
-            ]
-        ):
+        if not all([
+            file_exists(amino_acids_oe_path(fold=i, freeze=freeze))
+            for i in range(1, FOLD_K + 1)
+        ]):
             raise DataException(
                 "Not all k-fold training tables with all amino acid substitutions and"
                 " missense OE exist!"

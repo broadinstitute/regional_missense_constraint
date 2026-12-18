@@ -818,17 +818,15 @@ def get_constraint_transcript_sets(
 
     constraint_transcript_ht = constraint_ht.ht()
     results = constraint_transcript_ht.aggregate(
-        hl.struct(
-            **{
-                name: hl.agg.filter(
-                    _constraint_filter_expr(
-                        constraint_transcript_ht,
-                        **{"filter_to_canonical": filter_to_canonical, **spec},
-                    ),
-                    hl.agg.collect_as_set(constraint_transcript_ht.transcript),
-                )
-                for name, spec in specs.items()
-            }
-        )
+        hl.struct(**{
+            name: hl.agg.filter(
+                _constraint_filter_expr(
+                    constraint_transcript_ht,
+                    **{"filter_to_canonical": filter_to_canonical, **spec},
+                ),
+                hl.agg.collect_as_set(constraint_transcript_ht.transcript),
+            )
+            for name, spec in specs.items()
+        })
     )
     return {name: hl.literal(results[name]) for name in specs}
